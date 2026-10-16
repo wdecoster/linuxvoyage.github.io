@@ -17,12 +17,7 @@ To just see just the count of a certain field, use the -l, -w, or -c respectivel
 
 Another command you can use to check the count of lines on a file is the nl (number lines) command. 
 
-<pre>
-file1.txt
-i
-like
-turtles
-</pre>
+<pre>$ printf 'i\nlike\nturtles\n' > file1.txt</pre>
 
 <pre>$ nl file1.txt
      1	i

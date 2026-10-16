@@ -5,15 +5,9 @@
 The join command allows you to join multiple files together by a common field: 
 
 Let's say I had two files that I wanted to join together:
-<pre>file1.txt
-1 John
-2 Jane
-3 Mary
-
-file2.txt
-1 Doe
-2 Doe
-3 Sue
+<pre>
+$ printf '1 John\n2 Jane\n3 Mary\n' > file1.txt
+$ printf '1 Doe\n2 Doe\n3 Sue\n' > file2.txt
 
 $ join file1.txt file2.txt
 1 John Doe
@@ -23,14 +17,17 @@ $ join file1.txt file2.txt
 
 See how it joined together my files? They are joined together by the first field by default and the fields have to be identical, if they are not you can sort them, so in this case the files are joined via 1, 2, 3. 
 
-How would we join the following files? 
+How would we join the following files? Overwrite file1.txt so the number comes second, and leave file2.txt as it is:
 
-<pre>file1.txt
+<pre>
+$ printf 'John 1\nJane 2\nMary 3\n' > file1.txt
+
+$ cat file1.txt
 John 1
 Jane 2
 Mary 3
 
-file2.txt
+$ cat file2.txt
 1 Doe
 2 Doe
 3 Sue

@@ -4,6 +4,14 @@
 
 grep finds lines. <b>sed</b> changes them. It reads its input a line at a time, applies an instruction to each one, and prints the result, which makes it the tool for "replace this with that in a whole file" without opening an editor.
 
+To follow along, make three small files first. printf turns each \n into a new line:
+
+<pre>
+$ printf '#chrom pos ref alt\nchr1 12345 A G\nchr2 500 C T\nchr1 98765 G A\nchr3 4200 T C\nchr1 7001 C A\n' > variants.txt
+$ printf '/home/pete/reads.fastq\n/home/pete/results/counts.txt\n' > paths.txt
+$ printf 'gene12 sample3\nabc4def 99\n' > messy.txt
+</pre>
+
 The instruction you will use ninety per cent of the time is <b>s</b>, for substitute:
 
 <pre>$ sed 's/chr1/chromosome1/' variants.txt</pre>
@@ -42,10 +50,10 @@ $ sed 's/[0-9]//g' messy.txt           remove every digit
 A few other instructions worth knowing:
 
 <pre>
-$ sed -n '5p' file.txt        print only line 5 (-n means print nothing else)
-$ sed -n '10,20p' file.txt    print lines 10 to 20
-$ sed '1d' file.txt           delete the first line, useful for dropping a header
-$ sed '/^#/d' file.txt        delete every line starting with #, dropping comments
+$ sed -n '5p' variants.txt        print only line 5 (-n means print nothing else)
+$ sed -n '2,4p' variants.txt      print lines 2 to 4
+$ sed '1d' variants.txt           delete the first line, useful for dropping a header
+$ sed '/^#/d' variants.txt        delete every line starting with #, dropping comments
 </pre>
 
 That last pair are genuinely useful on data files, where a header or comment lines get in the way of everything downstream.

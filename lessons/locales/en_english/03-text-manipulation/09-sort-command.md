@@ -2,15 +2,18 @@
 
 ## Lesson Content
 
-The sort command is useful for sorting lines. Let's use a small table of samples, with a sample name, a condition, and a count of reads, separated by tabs:
+The sort command is useful for sorting lines. Let's use a small table of samples, with a sample name, a condition, and a count of reads, separated by tabs. Create it with printf, where \t means a tab and \n starts a new line:
 
-<pre>
-samples.tsv
+<pre>$ printf 'sample3\tcontrol\t8000\nsample1\tcontrol\t12000\nsample4\ttreated\t45000\nsample2\ttreated\t9500\n' > samples.tsv</pre>
+
+<pre>$ cat samples.tsv
 sample3   control   8000
 sample1   control   12000
 sample4   treated   45000
 sample2   treated   9500
 </pre>
+
+Keep this file. The cut and awk lessons use it too.
 
 By default sort works alphabetically on the whole line:
 
@@ -66,7 +69,7 @@ Two more that come up often: <b>-u</b> drops duplicate lines as it sorts, and <b
 ## Exercise
 
 <ol>
-<li>Create the samples.tsv file above and sort it on the third column, with and without -n, and compare.</li>
+<li>Create samples.tsv with the printf command above and sort it on the third column, with and without -n, and compare.</li>
 <li>Use sort -nr to put the largest count first.</li>
 <li>Try du -h in a directory with some files, and sort it with sort -h.</li>
 </ol>

@@ -2,10 +2,11 @@
 
 ## Lesson Content
 
-The paste command is similar to the cat command, it merges lines together in a file. Let's create a new file with the following contents: 
+The paste command is similar to the cat command, it merges lines together in a file. Let's create a new file with one word per line: 
 
-<pre>
-sample2.txt
+<pre>$ printf 'The\nquick\nbrown\nfox\n' > sample2.txt</pre>
+
+<pre>$ cat sample2.txt
 The
 quick
 brown
