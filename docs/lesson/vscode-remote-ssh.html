@@ -91,7 +91,7 @@
 <p>Editing files in a terminal editor is a skill worth having, but for day to day work most people are happier with a real editor window. Visual Studio Code can open a folder <i>on the server</i> and let you edit it as if it were local, while everything still runs remotely.</p>
 <p>Install the <b>Remote - SSH</b> extension in VS Code, then open the command palette with <b>Ctrl-Shift-P</b> (<b>Cmd-Shift-P</b> on a Mac) and pick "Remote-SSH: Connect to Host". Type the same thing you would type after ssh:</p>
 <pre>pete@server.example.org</pre>
-<p>If you set up an ~/.ssh/config entry in the previous lesson, the short name shows up in the list, which is the easiest route. Set up your keys first: VS Code reconnects frequently, and doing that with password prompts is miserable.</p>
+<p>If you set up an ~/.ssh/config entry in the previous lesson, the short name shows up in the list, which is the easiest route. If you skipped the optional ssh keys lesson, this is a good moment to go back to it: VS Code works with a password, but it reconnects frequently and asks for the password each time.</p>
 <p>Once connected, the bottom left corner of the window shows the server name. That indicator matters. It tells you where "File, Open Folder" will look, and where the built in terminal is running. Open a terminal with <b>Ctrl-`</b> and you get a shell on the server, in the same window as your files.</p>
 <p>If VS Code itself is new to you, the official seven minute introduction is a good place to start, though note that it covers the editor in general rather than the remote setup above:</p>
 <p><a href="https://www.youtube.com/watch?v=B-s71n0dHUk">Learn Visual Studio Code in 7min</a></p>

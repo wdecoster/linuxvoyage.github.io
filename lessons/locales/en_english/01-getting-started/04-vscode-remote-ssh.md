@@ -8,7 +8,7 @@ Install the <b>Remote - SSH</b> extension in VS Code, then open the command pale
 
 <pre>pete@server.example.org</pre>
 
-If you set up an ~/.ssh/config entry in the previous lesson, the short name shows up in the list, which is the easiest route. Set up your keys first: VS Code reconnects frequently, and doing that with password prompts is miserable.
+If you set up an ~/.ssh/config entry in the previous lesson, the short name shows up in the list, which is the easiest route. If you skipped the optional ssh keys lesson, this is a good moment to go back to it: VS Code works with a password, but it reconnects frequently and asks for the password each time.
 
 Once connected, the bottom left corner of the window shows the server name. That indicator matters. It tells you where "File, Open Folder" will look, and where the built in terminal is running. Open a terminal with <b>Ctrl-`</b> and you get a shell on the server, in the same window as your files.
 
