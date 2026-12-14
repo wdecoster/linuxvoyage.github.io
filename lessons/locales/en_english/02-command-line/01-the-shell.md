@@ -16,6 +16,10 @@ Let’s start with a simple command, echo. The echo command just prints out the 
 
 <pre>$ echo Hello World</pre>
 
+Almost every command you type has the same shape. The first word is the command, the program you want to run. The words after it are <b>arguments</b>, which tell it what to work on. Here echo is the command, and Hello and World are its two arguments.
+
+Arguments that start with a dash are called <b>options</b>, or flags. Instead of saying what to work on, they change how the command behaves. You will see plenty of both in the next few lessons, for example in ls -l /etc, where -l is an option and /etc is an argument.
+
 ## Exercise
 
 Try some other Linux commands and see what they output:

@@ -876,7 +876,7 @@ body .markdown-body
 <p>Let’s learn how to make some files. A very simple way is to use the touch command. Touch allows you to the create new empty files.</p>
 <pre>$ touch mysuperduperfile</pre>
 
-<p>And boom, new file! </p>
+<p>And boom, new file! Run ls and you will see it there, because the file was created in your current directory. That is true of almost every command: unless you give a path that says otherwise, files are read from and written to the directory you are in. touch /tmp/mysuperduperfile would put it in /tmp instead, wherever you happen to be.</p>
 <p>Touch is also used to change timestamps on existing files and directories. Give it a try, do an ls -l on a file and note the timestamp, then touch that file and it will update the timestamp. </p>
 <p>There are many other ways to create files, using redirection or a text editor, and both are coming up shortly: nano later in this section, and redirection in the Text Manipulation section after it.</p>
 <h3>Exercise</h3>

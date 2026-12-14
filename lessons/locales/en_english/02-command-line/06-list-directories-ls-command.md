@@ -52,13 +52,32 @@ The <b>size</b> is in bytes, which gets hard to read once files are large. Add <
 
 You will also see a line at the very top saying something like <b>total 80</b>. That is the amount of disk space used by the listed items, in blocks, and it is safe to ignore. The same goes for the number of links column, which almost never matters in day to day work.
 
-Commands have things called flags (or arguments or options, whatever you want to call it) to add more functionality. See how we added -a and -l, well you can add them both together with -la. The order of the flags determines which order it goes in, most of the time this doesn’t really matter so you can also do ls -al and it would still work.
+This is a good moment to look at the shape of a command again. -a, -l and -h are <b>options</b>: they change how ls behaves, not what it lists. A path like /etc is an <b>argument</b>: it says what to list. You can use both together, and options usually come first:
+
+<pre>
+$ ls /etc
+$ ls -l /etc
+</pre>
+
+The first lists /etc, the second lists the same thing in long format. Without an argument, ls lists the current directory; without options, it uses its default short format.
+
+Single-letter options can be combined behind one dash, so ls -l -a -h and ls -lah are the same, and the order does not matter:
 
 <pre>$ ls -la</pre>
 
+Many options also have a long name, written with two dashes. ls --all is the same as ls -a. Long options cannot be combined, and they are often easier to read, which is why many tools you will use later, especially in bioinformatics, only have long ones.
+
+Some options need a value of their own, which comes right after them. You will meet head -n 5 later, where 5 belongs to -n, and tools often take things like --threads 8 or, equivalently, --threads=8.
+
+Finally, some programs are really a collection of tools under one name, and the word after the program name picks which one. In conda create or samtools view, create and view are <b>subcommands</b>, and each has its own options and arguments after it.
+
 ## Exercise
 
-Run ls with different flags and see the output you receive.
+<ol>
+<li>Run ls with different options and see the output you receive.</li>
+<li>Run ls -l with a directory as argument, for example ls -l /etc, and compare with plain ls /etc.</li>
+<li>Check that ls -la, ls -al and ls -l -a all give the same result.</li>
+</ol>
 
 ## Quiz Question
 

@@ -98,58 +98,63 @@
                 </li>
                 
                 <li>
+                    <a class="" href="wildcards-globs.html">
+                        12. Wildcards globs</a>
+                </li>
+                
+                <li>
                     <a class="" href="nano-text-editor.html">
-                        12. Nano text editor</a>
+                        13. Nano text editor</a>
                 </li>
                 
                 <li>
                     <a class="" href="copy-cp-command.html">
-                        13. Copy cp command</a>
+                        14. Copy cp command</a>
                 </li>
                 
                 <li>
                     <a class="" href="move-mv-command.html">
-                        14. Move mv command</a>
+                        15. Move mv command</a>
                 </li>
                 
                 <li>
                     <a class="" href="make-directory-mkdir-command.html">
-                        15. Make directory mkdir command</a>
+                        16. Make directory mkdir command</a>
                 </li>
                 
                 <li>
                     <a class="" href="remove-rm-command.html">
-                        16. Remove rm command</a>
+                        17. Remove rm command</a>
                 </li>
                 
                 <li>
                     <a class="" href="find-command.html">
-                        17. Find command</a>
+                        18. Find command</a>
                 </li>
                 
                 <li>
                     <a class="" href="help-command.html">
-                        18. Help command</a>
+                        19. Help command</a>
                 </li>
                 
                 <li>
                     <a class="" href="man-command.html">
-                        19. Man command</a>
+                        20. Man command</a>
                 </li>
                 
                 <li>
                     <a class="" href="whatis-command.html">
-                        20. Whatis command</a>
+                        21. Whatis command</a>
                 </li>
                 
                 <li>
                     <a class="" href="alias-command.html">
-                        21. Alias command</a>
+                        22. Alias command</a>
                 </li>
                 
                 <li>
                     <a class="" href="exit-command.html">
-                        22. Exit command</a>
+                        23. Exit command</a>
                 </li>
                 
             </ul>
@@ -213,8 +218,17 @@ drwxr-x---  7  pete  penguingroup  4096  Nov 20 16:37  Desktop
 <p>The <b>size</b> is in bytes, which gets hard to read once files are large. Add <b>-h</b> for human readable and you get 4.0K and 1.2G instead:</p>
 <pre>$ ls -lh</pre>
 <p>You will also see a line at the very top saying something like <b>total 80</b>. That is the amount of disk space used by the listed items, in blocks, and it is safe to ignore. The same goes for the number of links column, which almost never matters in day to day work.</p>
-<p>Commands have things called flags (or arguments or options, whatever you want to call it) to add more functionality. See how we added -a and -l, well you can add them both together with -la. The order of the flags determines which order it goes in, most of the time this doesn’t really matter so you can also do ls -al and it would still work.</p>
+<p>This is a good moment to look at the shape of a command again. -a, -l and -h are <b>options</b>: they change how ls behaves, not what it lists. A path like /etc is an <b>argument</b>: it says what to list. You can use both together, and options usually come first:</p>
+<pre>
+$ ls /etc
+$ ls -l /etc
+</pre>
+<p>The first lists /etc, the second lists the same thing in long format. Without an argument, ls lists the current directory; without options, it uses its default short format.</p>
+<p>Single-letter options can be combined behind one dash, so ls -l -a -h and ls -lah are the same, and the order does not matter:</p>
 <pre>$ ls -la</pre>
+<p>Many options also have a long name, written with two dashes. ls --all is the same as ls -a. Long options cannot be combined, and they are often easier to read, which is why many tools you will use later, especially in bioinformatics, only have long ones.</p>
+<p>Some options need a value of their own, which comes right after them. You will meet head -n 5 later, where 5 belongs to -n, and tools often take things like --threads 8 or, equivalently, --threads=8.</p>
+<p>Finally, some programs are really a collection of tools under one name, and the word after the program name picks which one. In conda create or samtools view, create and view are <b>subcommands</b>, and each has its own options and arguments after it.</p>
 
                         </div>
                     </div>
@@ -222,7 +236,11 @@ drwxr-x---  7  pete  penguingroup  4096  Nov 20 16:37  Desktop
                     <div class="col-md-6 practice">
                         <div class="exercise-content">
                             <h3>Exercise</h3>
-<p>Run ls with different flags and see the output you receive.</p>
+<ol>
+<li>Run ls with different options and see the output you receive.</li>
+<li>Run ls -l with a directory as argument, for example ls -l /etc, and compare with plain ls /etc.</li>
+<li>Check that ls -la, ls -al and ls -l -a all give the same result.</li>
+</ol>
 
                         </div>
 

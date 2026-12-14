@@ -6,7 +6,7 @@ Let’s learn how to make some files. A very simple way is to use the touch comm
 
 <pre>$ touch mysuperduperfile</pre>
 
-And boom, new file! 
+And boom, new file! Run ls and you will see it there, because the file was created in your current directory. That is true of almost every command: unless you give a path that says otherwise, files are read from and written to the directory you are in. touch /tmp/mysuperduperfile would put it in /tmp instead, wherever you happen to be.
 
 Touch is also used to change timestamps on existing files and directories. Give it a try, do an ls -l on a file and note the timestamp, then touch that file and it will update the timestamp. 
 
