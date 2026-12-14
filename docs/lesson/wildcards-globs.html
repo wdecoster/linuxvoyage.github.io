@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>wildcards-globs</title>
+    <script
+        src="../static/assets/category/application-8013fdc35e4c79f95bcb3d655ff61f137ac05bcee52e6d96588427a84eddef12.js.download"
+        data-turbolinks-track="true"></script>
+    <link rel="stylesheet" media="all"
+        href="../static/assets/category/application-b0b91461d093aa2ed95d8a7467856e4dc16f55744d3c17a927c3598e5b26cd3f.css"
+        data-turbolinks-track="true">
+    <style>
+        /* The answer is hidden until asked for, so there is a moment to think. */
+        details.quiz-answer > summary {
+            cursor: pointer;
+            display: inline-block;
+            margin: 8px 0;
+            padding: 6px 14px;
+            border: 1px solid #BDC3C7;
+            border-radius: 3px;
+            color: #2C3E50;
+            font-weight: bold;
+            list-style: none;
+            user-select: none;
+        }
+        details.quiz-answer > summary::-webkit-details-marker { display: none; }
+        details.quiz-answer > summary:hover { background-color: #ECF0F1; }
+        details.quiz-answer > summary:before { content: "\25B8\00a0\00a0"; }
+        details.quiz-answer[open] > summary:before { content: "\25BE\00a0\00a0"; }
+        details.quiz-answer[open] > summary { margin-bottom: 4px; }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper" class="active">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <ul id="sidebar_menu" class="sidebar-nav">
+                <li class="sidebar-brand"><a>Command Line</a>
+                </li>
+            </ul>
+            <ul class="sidebar-nav" id="sidebar">
+                
+                <li>
+                    <a class="" href="the-shell.html">
+                        1. The shell</a>
+                </li>
+                
+                <li>
+                    <a class="" href="history-and-tab-completion.html">
+                        2. History and tab completion</a>
+                </li>
+                
+                <li>
+                    <a class="" href="interrupting-commands.html">
+                        3. Interrupting commands</a>
+                </li>
+                
+                <li>
+                    <a class="" href="print-working-directory-pwd-command.html">
+                        4. Print working directory pwd command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="change-directory-cd-command.html">
+                        5. Change directory cd command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="list-directories-ls-command.html">
+                        6. List directories ls command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="touch-command.html">
+                        7. Touch command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="file-command.html">
+                        8. File command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="cat-command.html">
+                        9. Cat command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="less-command.html">
+                        10. Less command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="filenames-and-quoting.html">
+                        11. Filenames and quoting</a>
+                </li>
+                
+                <li>
+                    <a class="current" href="wildcards-globs.html">
+                        12. Wildcards globs</a>
+                </li>
+                
+                <li>
+                    <a class="" href="nano-text-editor.html">
+                        13. Nano text editor</a>
+                </li>
+                
+                <li>
+                    <a class="" href="copy-cp-command.html">
+                        14. Copy cp command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="move-mv-command.html">
+                        15. Move mv command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="make-directory-mkdir-command.html">
+                        16. Make directory mkdir command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="remove-rm-command.html">
+                        17. Remove rm command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="find-command.html">
+                        18. Find command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="help-command.html">
+                        19. Help command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="man-command.html">
+                        20. Man command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="whatis-command.html">
+                        21. Whatis command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="alias-command.html">
+                        22. Alias command</a>
+                </li>
+                
+                <li>
+                    <a class="" href="exit-command.html">
+                        23. Exit command</a>
+                </li>
+                
+            </ul>
+        </div>
+        <!-- End of Sidebar -->
+
+
+        <div id="page-content-wrapper">
+            <!-- Keep all page content within the page-content inset div! -->
+            <div class="page-content inset">
+                <div class="row">
+                    <div class="col-md-6 lesson">
+
+                        <div class="user-app">
+                            <a class="btn btn-default btn-sm" href="../index.html">
+                                Course overview
+                            </a>
+                            <a class="btn btn-default btn-sm" href="../commands.html">
+                                Command index
+                            </a>
+                            <a class="btn btn-default btn-sm" href="../about.html">
+                                About
+                            </a>
+                        </div>
+
+                        <div class="lesson-content">
+                            
+<h3>Wildcards (globs)</h3>
+<p>Sooner or later you will want to do something to a whole set of files at once: every compressed VCF, every sample from one run. Typing out the names is not the answer. Wildcards are.</p>
+<p>Make a few empty files to practise on:</p>
+<pre>$ touch sample1.vcf.gz sample2.vcf.gz sample10.vcf.gz sample1.vcf.gz.tbi notes.txt</pre>
+<p>Now list only the compressed VCFs:</p>
+<pre>$ ls *.vcf.gz
+sample1.vcf.gz  sample10.vcf.gz  sample2.vcf.gz</pre>
+<p>The <b>*</b> means "any number of characters, including none". So *.vcf.gz matches every name that ends in .vcf.gz, whatever comes before it. The index file sample1.vcf.gz.tbi is not included, because its name does not end in .vcf.gz.</p>
+<p>There are three wildcards worth knowing:</p>
+<ul>
+<li><b>*</b> matches any number of characters, including none.</li>
+<li><b>?</b> matches exactly one character.</li>
+<li><b>[ ]</b> matches exactly one of the characters inside the brackets, so [12] matches a 1 or a 2.</li>
+</ul>
+<pre>
+$ ls sample?.vcf.gz
+sample1.vcf.gz  sample2.vcf.gz
+
+$ ls sample1*
+sample1.vcf.gz  sample1.vcf.gz.tbi  sample10.vcf.gz
+</pre>
+<p>The first leaves out sample10, because ? stands for one character and 10 is two. The second catches more than you might have meant: * does not stop at a dot, so sample1* matches the index file and sample10 as well. Be as specific as you need to be.</p>
+<p><b>The shell does the matching, not the command.</b> This is the important part. Before ls ever runs, the shell replaces *.vcf.gz with the list of matching filenames, and ls only receives ordinary names, as if you had typed them yourself. That means wildcards work the same way with every command, and you can always see what a pattern turns into by handing it to echo:</p>
+<pre>$ echo sample?.vcf.gz
+sample1.vcf.gz sample2.vcf.gz</pre>
+<p>You will often see these patterns called <b>globs</b>, and the expansion called <b>globbing</b>. Same thing.</p>
+<p>A few behaviours that follow from this, and that catch everyone at least once:</p>
+<ul>
+<li><b>No match means no expansion.</b> If nothing matches, bash leaves the pattern as it is and passes it on. So ls *.vcf gives ls: cannot access '*.vcf': No such file or directory. That message does not mean you typed something wrong, it means there are no files ending in .vcf here. Note that *.vcf does not match sample1.vcf.gz, because that name does not end in .vcf.</li>
+<li><b>Hidden files are skipped.</b> * does not match names starting with a dot, just as ls does not show them without -a.</li>
+<li><b>Only the current directory, unless you say otherwise.</b> *.vcf.gz is a relative path, so it is matched in the directory you are in. data/*.vcf.gz looks in data instead.</li>
+<li><b>Quotes switch it off.</b> ls "*.vcf.gz" looks for a file literally named *.vcf.gz. Usually that is a mistake, but sometimes it is exactly what you want: when a command does its own matching, like find in a later lesson, you quote the pattern so that the command receives it untouched.</li>
+<li><b>Look before you delete.</b> Wildcards are at their most dangerous with rm. Run ls with the pattern first, check the list, and only then run rm with the same pattern.</li>
+</ul>
+<p>Later in the course you will meet regular expressions, which also use * but give it a different meaning. A wildcard is for matching filenames in the shell; a regular expression is for matching text inside tools like grep. Keep them apart in your head.</p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 practice">
+                        <div class="exercise-content">
+                            <h3>Exercise</h3>
+<ol>
+<li>Create the practice files above with touch.</li>
+<li>Use echo to predict what *.gz, sample[12]* and *.vcf turn into, then run ls with each to check.</li>
+<li>Write a single pattern that matches the three .vcf.gz files and nothing else. Then write one that matches only the index file.</li>
+</ol>
+
+                        </div>
+
+                        <div class="quiz-content">
+                            <h3>Quiz Question</h3>
+<p>What does the shell pass to ls when you run ls *.vcf in a directory with no files ending in .vcf?</p>
+<details class="quiz-answer">
+<summary>Show answer</summary>
+<p>*.vcf</p>
+</details></div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>

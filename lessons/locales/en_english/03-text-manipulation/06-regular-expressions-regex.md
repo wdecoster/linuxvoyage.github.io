@@ -2,7 +2,7 @@
 
 ## Lesson Content
 
-Regular expressions are a powerful tool to do pattern based selection. It uses special notations similar to those we've encountered already such as the * wildcard. 
+Regular expressions are a powerful tool to do pattern based selection. They look a lot like the wildcards from the Command Line section, but they are a different thing with different rules. Wildcards match filenames and are expanded by the shell; regular expressions match text and are interpreted by tools like grep and sed. The same symbol can mean something else: in a wildcard * means "anything", while in a regular expression it means "zero or more of the character before it", so the regular expression for "anything" is .* instead. 
 
 We'll go through a couple of the most common regular expressions, these are almost universal with any programming language.
 
