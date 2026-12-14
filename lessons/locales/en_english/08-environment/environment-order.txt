@@ -3,3 +3,4 @@
 03-startup-files.md
 04-installing-your-own-tools.md
 05-disk-space.md
+06-modern-tool-replacements.md

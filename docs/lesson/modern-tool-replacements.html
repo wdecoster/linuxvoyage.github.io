@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <title>modern-tool-replacements</title>
+    <script
+        src="../static/assets/category/application-8013fdc35e4c79f95bcb3d655ff61f137ac05bcee52e6d96588427a84eddef12.js.download"
+        data-turbolinks-track="true"></script>
+    <link rel="stylesheet" media="all"
+        href="../static/assets/category/application-b0b91461d093aa2ed95d8a7467856e4dc16f55744d3c17a927c3598e5b26cd3f.css"
+        data-turbolinks-track="true">
+    <style>
+        /* The answer is hidden until asked for, so there is a moment to think. */
+        details.quiz-answer > summary {
+            cursor: pointer;
+            display: inline-block;
+            margin: 8px 0;
+            padding: 6px 14px;
+            border: 1px solid #BDC3C7;
+            border-radius: 3px;
+            color: #2C3E50;
+            font-weight: bold;
+            list-style: none;
+            user-select: none;
+        }
+        details.quiz-answer > summary::-webkit-details-marker { display: none; }
+        details.quiz-answer > summary:hover { background-color: #ECF0F1; }
+        details.quiz-answer > summary:before { content: "\25B8\00a0\00a0"; }
+        details.quiz-answer[open] > summary:before { content: "\25BE\00a0\00a0"; }
+        details.quiz-answer[open] > summary { margin-bottom: 4px; }
+    </style>
+</head>
+
+<body>
+    <div id="wrapper" class="active">
+        <!-- Sidebar -->
+        <div id="sidebar-wrapper">
+            <ul id="sidebar_menu" class="sidebar-nav">
+                <li class="sidebar-brand"><a>Environment</a>
+                </li>
+            </ul>
+            <ul class="sidebar-nav" id="sidebar">
+                
+                <li>
+                    <a class="" href="env-environment.html">
+                        1. Env environment</a>
+                </li>
+                
+                <li>
+                    <a class="" href="path-and-export.html">
+                        2. Path and export</a>
+                </li>
+                
+                <li>
+                    <a class="" href="startup-files.html">
+                        3. Startup files</a>
+                </li>
+                
+                <li>
+                    <a class="" href="installing-your-own-tools.html">
+                        4. Installing your own tools</a>
+                </li>
+                
+                <li>
+                    <a class="" href="disk-space.html">
+                        5. Disk space</a>
+                </li>
+                
+                <li>
+                    <a class="current" href="modern-tool-replacements.html">
+                        6. Modern tool replacements</a>
+                </li>
+                
+            </ul>
+        </div>
+        <!-- End of Sidebar -->
+
+
+        <div id="page-content-wrapper">
+            <!-- Keep all page content within the page-content inset div! -->
+            <div class="page-content inset">
+                <div class="row">
+                    <div class="col-md-6 lesson">
+
+                        <div class="user-app">
+                            <a class="btn btn-default btn-sm" href="../index.html">
+                                Course overview
+                            </a>
+                            <a class="btn btn-default btn-sm" href="../commands.html">
+                                Command index
+                            </a>
+                            <a class="btn btn-default btn-sm" href="../about.html">
+                                About
+                            </a>
+                        </div>
+
+                        <div class="lesson-content">
+                            
+<h3>Modern replacements for classic tools</h3>
+<p>The commands in this course are decades old, and that is a strength: they are on every Linux machine you will ever log into, and every script, tutorial and colleague assumes them. Learn those first.</p>
+<p>In the last ten years or so, people have written newer versions of many of them that are faster, more colourful, and friendlier by default. None of them are required, and most servers will not have them installed. This lesson is just so you know they exist. Each one is a single conda install away, and you can try them all in a throwaway environment:</p>
+<pre>
+$ conda create -n shelltools -c conda-forge ripgrep fd-find bat eza zoxide btop fzf
+$ conda activate shelltools
+</pre>
+<ul>
+<li><b>ripgrep</b>, run as <b>rg</b>, instead of grep -r. It searches a whole directory tree by default, much faster, and shows file names and line numbers. rg -z also looks inside gzipped files, which is handy for compressed data. The catch: by default it skips hidden files, binary files and anything listed in a .gitignore. If rg finds nothing where you are sure there is a match, try rg -uuu, which searches everything.</li>
+<li><b>fd</b> instead of find. fd -e vcf finds every file ending in .vcf below the current directory, where find needs find . -name '*.vcf'. It skips hidden and ignored files just like rg does. The conda package is called fd-find, but the command is fd.</li>
+<li><b>bat</b> instead of cat for reading a file yourself. It adds line numbers, syntax highlighting for scripts, and paging for long files. When you pipe it into another command it behaves like plain cat, so it does not break pipelines.</li>
+<li><b>eza</b> instead of ls. It uses colours and icons, can show git status next to each file with eza -l --git, and eza --tree --level=2 draws the directory tree.</li>
+<li><b>zoxide</b>, run as <b>z</b>, alongside cd. It remembers the directories you visit, so z proj jumps to the directory you use most whose path contains proj, wherever you are. It needs one line in your ~/.bashrc, eval "$(zoxide init bash)", which the startup files lesson explains. It does not change how paths work: plain cd with relative and absolute paths still behaves exactly as before.</li>
+<li><b>btop</b> instead of htop. The same information, plus graphs of CPU, memory, disk and network over time.</li>
+<li><b>fzf</b>, a fuzzy finder. Give it a list and you type a few letters to narrow it down interactively. The best-known use is searching your command history: add eval "$(fzf --bash)" to your ~/.bashrc and Ctrl-R becomes much more pleasant.</li>
+</ul>
+<p>A word of caution if you take a liking to them. Some people alias the old names to the new tools, for example alias ls=eza. That works, but the output and flags are not identical, so a command copied from a tutorial can behave differently for you than for the author. And when you move to a new server or write a script someone else will run, the classic tools are the ones you can count on.</p>
+
+                        </div>
+                    </div>
+
+                    <div class="col-md-6 practice">
+                        <div class="exercise-content">
+                            <h3>Exercise</h3>
+<ol>
+<li>Create the shelltools environment above and activate it.</li>
+<li>In a directory with some files in it, search for a word with grep -r and then with rg, and compare the output.</li>
+<li>Run bat on a script you wrote earlier, and eza --tree --level=2 in your home directory.</li>
+</ol>
+
+                        </div>
+
+                        <div class="quiz-content">
+                            <h3>Quiz Question</h3>
+<p>Why might rg find no match in a file where grep -r does?</p>
+<details class="quiz-answer">
+<summary>Show answer</summary>
+<p>rg skips hidden files, binary files and files listed in .gitignore by default</p>
+</details></div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+</body>
+
+</html>
