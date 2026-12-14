@@ -48,6 +48,12 @@ Windows are handy once you are comfortable: one for the job that is running, one
 
 Compared with nohup from the last lesson, screen is the better tool for interactive work. nohup fires something off and you can only look at the log afterwards, while a screen session is a real terminal you can come back to, type in, and watch.
 
+The two combine well when you want both: to watch a job in screen and still keep a log of it. That is what <b>tee</b> is for. It sits in a pipe like a T-junction in a water pipe, passing everything it receives through to your screen and writing a copy to a file at the same time:
+
+<pre>$ ./align_reads.sh 2>&1 | tee align.log</pre>
+
+The 2>&1 is there for the same reason as before, since a pipe only carries stdout. tee overwrites the file each time, like &gt;; use tee -a to append instead, like &gt;&gt;. You will also see this exact pattern in the instructions of many tools, so it is worth recognising even if you rarely type it yourself.
+
 You may also hear about <b>tmux</b>, which does the same job with more features and a more modern feel. If your server has it and you like it, use it. screen is on essentially every machine you will ever meet and takes about three keystrokes to learn, which is why we start here.
 
 One habit worth forming: get into screen <i>before</i> you start the long job, not after. Moving an already running command into a session afterwards is fiddly at best, and usually not possible at all.

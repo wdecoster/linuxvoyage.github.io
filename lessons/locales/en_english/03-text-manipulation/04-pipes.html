@@ -871,7 +871,7 @@ body .markdown-body
             <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" /></head>
             <body>
             <div class='markdown-body'>
-            <h3>pipe and tee</h3>
+            <h3>pipes</h3>
 
 <p>Let's get into some plumbing now, not really but kinda. Let's try a command: </p>
 <pre>$ ls -la /etc</pre>
@@ -880,17 +880,17 @@ body .markdown-body
 <pre>$ ls -la /etc | less </pre>
 
 <p>The pipe operator |, represented by a vertical bar, allows us to get the stdout of a command and make that the stdin to another process. In this case, we took the stdout of ls -la /etc and then <i>piped</i> it to the less command. The pipe command is extremely useful and we will continue to use it for all eternity. </p>
+<p>Pipes are not limited to two commands. You can keep chaining them, each command taking the output of the one before it, and that is how most of the tools in the rest of this section get used: one small tool picks out some lines, the next sorts them, the next counts them.</p>
 <p>One thing to be aware of: <b>a pipe carries stdout only</b>. Standard error is not piped, it goes straight to your screen as usual. So if a program reports its progress or its warnings on stderr, that text will not reach the next command, and it will not end up in a file if you redirect the far end of the pipeline. This surprises people regularly, because the pipeline looks like it worked while the interesting message went somewhere else.</p>
 <p>If you do want the errors to travel through the pipe as well, send stderr to stdout first, using the 2&gt;&amp;1 you saw in the stderr lesson:</p>
 <pre>$ mycommand 2>&1 | less</pre>
 
-<p>Well what if I wanted to write the output of my command to two different streams? That's possible with the tee command: </p>
-<pre>$ ls | tee peanuts.txt</pre>
-
-<p>You should see the output of ls on your screen and if you open up the peanuts.txt file you should see the same information!</p>
 <h3>Exercise</h3>
-<p>Try the following commands: <br />
-<pre>$ ls | tee peanuts.txt banan.txt</pre></p>
+<ol>
+<li>Run ls /etc /doesnotexist | less. The error about /doesnotexist appears on your screen rather than inside less, because it was never piped. Quit less with q.</li>
+<li>Now run ls /etc /doesnotexist 2>&1 | less and find the error inside less this time.</li>
+</ol>
+
 <h3>Quiz Question</h3>
 <p>What key represents the pipe operator?</p>
 <h3>Quiz Answer</h3>

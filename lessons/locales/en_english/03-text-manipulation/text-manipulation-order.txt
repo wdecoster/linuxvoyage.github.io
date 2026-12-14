@@ -1,7 +1,7 @@
 01-stdout-standard-out-redirect.md
 02-stdin-standard-in-redirect.md
 03-stderr-standard-error-redirect.md
-04-pipe-tee-redirect.md
+04-pipes.md
 05-grep-command.md
 06-regular-expressions-regex.md
 07-head-command.md
